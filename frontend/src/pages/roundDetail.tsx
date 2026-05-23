@@ -7,6 +7,7 @@ import { FileSpreadsheet, MessageSquare, Printer, Phone } from "lucide-react";
 import { Input } from "../components/input";
 import { ArrowLeft, Bus, Clock, User } from "lucide-react";
 import { socket } from "../lib/socket";
+import { apiUrl } from "../lib/api";
 interface round {
   id: number;
   round_name: string;
@@ -58,7 +59,7 @@ export function RoundDetail() {
   const fetchRoundDetail = async () => {
     try {
       setFetchError("");
-      const response = await fetch(`http://localhost:3000/api/rounds/${roundId}`, {
+      const response = await fetch(apiUrl(`/api/rounds/${roundId}`), {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -104,7 +105,7 @@ export function RoundDetail() {
     try {
       setSavingPassengerIds((prev) => [...prev, passengerId]);
 
-      const response = await fetch(`http://localhost:3000/api/rounds/${roundId}/check-in`, {
+      const response = await fetch(apiUrl(`/api/rounds/${roundId}/check-in`), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

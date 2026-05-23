@@ -10,6 +10,7 @@ import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 //import { exportTripsToExcel } from "../utils/exportExcel";
 import { toast } from "sonner";
+import { apiUrl } from "../lib/api";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -42,7 +43,7 @@ export function TripManagement() {
   const fetchTrip = async () => {
     // Gọi API để lấy dữ liệu trip
     try{
-      const response = await fetch("http://localhost:3000/api/trips");
+      const response = await fetch(apiUrl("/api/trips"));
       if(!response.ok){
         throw new Error("Failed to fetch trips");
       }
@@ -92,7 +93,7 @@ export function TripManagement() {
   const handleDeleteTrip = async (id: number) => {
   try {
     console.log(id);
-    const response = await fetch(`http://localhost:3000/api/admin/deleteTrip/${id}`, {
+    const response = await fetch(apiUrl(`/api/admin/deleteTrip/${id}`), {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${checktoken}`,

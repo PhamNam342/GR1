@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { AuthContext } from "../context/AuthContext";
+import { apiUrl } from "../lib/api";
 
 // ─── Types & Data ────────────────────────────────────────────────────────────
 type ProfileData = {
@@ -185,7 +186,7 @@ function ChangePasswordPanel() {
     setLoading(true);
 
     const token = localStorage.getItem("token");
-    const response = await fetch("http://localhost:3000/api/profile/password", {
+    const response = await fetch(apiUrl("/api/profile/password"), {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -296,8 +297,6 @@ export function Profile() {
   const [recentTrips, setRecentTrips] = useState<RecentTrip[]>([]);
   const [stats, setStats] = useState({ trips: 0, rounds: 0, doing: 0, upcoming: 0 });
 
-  const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
-
   const authHeaders = () => {
     const token = localStorage.getItem("token");
     return {
@@ -309,7 +308,7 @@ export function Profile() {
   useEffect(() => {
     const fetchSchedule = async () => {
       try {
-        const scheduleRes = await fetch(`${API_BASE_URL}/api/Schedule`, {
+        const scheduleRes = await fetch(apiUrl("/api/Schedule"), {
           headers: authHeaders(),
         });
 
@@ -352,7 +351,7 @@ export function Profile() {
       }
 
       try {
-        const profileRes = await fetch(`${API_BASE_URL}/api/profile`, {
+        const profileRes = await fetch(apiUrl("/api/profile"), {
           headers: authHeaders(),
         });
 
@@ -390,7 +389,7 @@ export function Profile() {
 
     fetchUserProfile();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [API_BASE_URL]);
+  }, []);
 
   if (!auth) return null;
 
@@ -407,7 +406,7 @@ export function Profile() {
   const saveEdit = async () => {
     setSaving(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/profile`, {
+      const response = await fetch(apiUrl("/api/profile"), {
         method: "PUT",
         headers: authHeaders(),
         body: JSON.stringify({

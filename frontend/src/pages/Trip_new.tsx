@@ -9,6 +9,7 @@ import { Label } from '../components/label';
 import { Textarea } from '../components/Textarea';
 import { toast, Toaster } from 'react-hot-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/select";
+import { apiUrl } from '../lib/api';
 interface TripData{
   id: number;
   name: string;
@@ -76,7 +77,7 @@ export function TripNew() {
     const [details, setDetails] = useState("");
     const [rounds, setRounds] = useState<Round[]>([]);
     const [passengers, setPassengers] = useState<Passenger[]>([]);
-    const [buses, setBuses] = useState<Bus[]>([]);
+    const [buses] = useState<Bus[]>([]);
     const [activeTab, setActiveTab] = useState("trip-info");
     const [tripBuses, setTripBuses] = useState<TripBus[]>([]);
     const [tourGuides, setTourGuides] = useState<tourGuides[]>([]);
@@ -85,7 +86,7 @@ export function TripNew() {
     const navigate = useNavigate();
     const fetchTripData = async () => {
         try {
-            const response = await fetch("http://localhost:3000/api/admin/tripInfo");
+            const response = await fetch(apiUrl("/api/admin/tripInfo"));
             if (!response.ok) {
                 throw new Error("Failed to fetch trip data");
             }
@@ -174,7 +175,7 @@ export function TripNew() {
       tripBuses,
     };
     try {
-      const response = await fetch("http://localhost:3000/api/admin/createTrip", {
+      const response = await fetch(apiUrl("/api/admin/createTrip"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

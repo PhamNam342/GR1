@@ -4,8 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "../components/button";
 import { Badge } from "../components/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/select";
-
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
+import { apiUrl } from "../lib/api";
 
 interface round {
   id: number;
@@ -39,7 +38,7 @@ export function RoundManagement() {
   const fetchRound = async () => {
     try {
       setFetchError("");
-      const response = await fetch(`${API_BASE_URL}/api/rounds`);
+      const response = await fetch(apiUrl("/api/rounds"));
 
       if (!response.ok) {
         throw new Error("Failed to fetch rounds");

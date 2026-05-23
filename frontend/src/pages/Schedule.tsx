@@ -22,6 +22,7 @@ import type {
 import { WeekView } from "../components/schedule/WeekView";
 import { MonthView } from "../components/schedule/MonthView";
 import { TableView } from "../components/schedule/TableView";
+import { apiUrl } from "../lib/api";
 type ViewMode = "week" | "month" | "table";
 type StatusFilter = "all" | "Done" | "Doing" | "Upcoming";
 const VIEW_LABELS: Record<ViewMode, string> = {
@@ -103,7 +104,7 @@ export function Schedule(){
         };
     const fetchSchedule = async () =>{
         try{
-        const response = await fetch ("http://localhost:3000/api/Schedule",{
+        const response = await fetch(apiUrl("/api/Schedule"), {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",

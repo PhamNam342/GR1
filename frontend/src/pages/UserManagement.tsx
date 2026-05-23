@@ -5,6 +5,7 @@ import { Plus, Lock, Edit, Search, Filter } from 'lucide-react';
 import toast, {Toaster} from "react-hot-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/select';
 import { Input } from '../components/input';
+import { apiUrl } from '../lib/api';
 interface User {
     id: number;
     username: string;
@@ -50,7 +51,7 @@ export default function UserManagement() {
   });
   const fetchUsers = async () => {
     try {
-      const response = await fetch('http://localhost:3000/api/admin/users');
+      const response = await fetch(apiUrl('/api/admin/users'));
 
       if (!response.ok) {
         throw new Error('Failed to fetch users');
@@ -120,7 +121,7 @@ export default function UserManagement() {
   e.preventDefault();
 
   try {
-    const res = await fetch("http://localhost:3000/api/admin/add-user", {
+    const res = await fetch(apiUrl("/api/admin/add-user"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -181,7 +182,7 @@ const handleEditSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 
   try {
     const res = await fetch(
-      `http://localhost:3000/api/admin/edit-user/${editUser.id}`,
+      apiUrl(`/api/admin/edit-user/${editUser.id}`),
       {
         method: "PUT",
         headers: {
@@ -227,7 +228,7 @@ const handleActivate = async (user: User) => {
 };
 const handleActivateUser = async (user: User) => {
   try {
-    const res = await fetch(`http://localhost:3000/api/admin/activate-user/${user.id}`, {
+    const res = await fetch(apiUrl(`/api/admin/activate-user/${user.id}`), {
       method: "PUT",
     });
 

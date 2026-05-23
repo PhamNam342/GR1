@@ -8,6 +8,7 @@ import { Button } from "../components/button";
 import { ImageWithFallback } from "../components/ImageWithFallback";
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
+import { apiUrl } from "../lib/api";
 function randomPos(){
     return {
         x: Math.random() * window.innerWidth,
@@ -39,7 +40,7 @@ function randomTransition() {
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            const response = await fetch("http://localhost:3000/api/login", {
+            const response = await fetch(apiUrl("/api/login"), {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

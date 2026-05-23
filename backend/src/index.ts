@@ -7,8 +7,10 @@ import { connectMQTT} from "./config/mqtt";
 import userRoutes from "./routes/userRoutes"
 import adminRoutes from "./routes/adminRoutes";
 const app = express();
+const PORT = Number(process.env.PORT) || 3000;
+const corsOrigin = process.env.CORS_ORIGIN ?? "http://localhost:5173";
 
-app.use(cors());
+app.use(cors({ origin: corsOrigin }));
 app.use(express.json()); // doc json tu request
 app.use("/api", userRoutes) // /api + route ben trong auth
 app.use("/api/admin", adminRoutes)
@@ -19,7 +21,7 @@ app.get("/", (req, res) => {
 const httpServer = http.createServer(app);
 export const io = new Server(httpServer, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: corsOrigin,
     methods: ["GET", "POST"],
   },
 });
@@ -32,6 +34,6 @@ io.on("connection", (socket) => {
 connectDB();
 connectMQTT(io);
 testDB();
-httpServer.listen(3000, () => {
-  console.log("Server running at http://localhost:3000");
+httpServer.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });
