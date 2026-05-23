@@ -1,0 +1,191 @@
+@media (max-width: 768px) { /* Mobile breakpoints */
+  /* Hide sidebar by default on mobile */
+  aside {
+    transform: translateX(-100%); /* Ẩn hoàn toàn chiều rộng cuả sidebar */
+  }
+
+  /* Adjust main content on mobile */
+  main {
+    margin-left: 0 !important;
+  }
+
+  /* Stack cards vertically */
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Reduce padding on mobile */
+  .p-8 {
+    padding: 1rem !important;
+  }
+
+  .p-6 {
+    padding: 1rem !important;
+  }
+
+  /* Make tables scrollable horizontally */
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Adjust font sizes */
+  h1 {
+    font-size: 1.5rem !important;
+  }
+
+  h2 {
+    font-size: 1.25rem !important;
+  }
+
+  /* Compact buttons */
+  button {
+    font-size: 0.875rem;
+  }
+
+  /* Hide decorative elements on mobile */
+  .animate-pulse.absolute {
+    display: none;
+  }
+
+  /* Make forms full width */
+  .max-w-md {
+    max-width: 100% !important;
+  }
+
+  /* Adjust dropdown menu width */
+  .w-56 {
+    width: 100% !important;
+    max-width: 20rem;
+  }
+
+  /* Stack buttons vertically */
+  .flex.gap-2 {
+    flex-direction: column;
+  }
+
+  .flex.gap-2 button {
+    width: 100%;
+  }
+
+  /* Adjust header height and layout */
+  header {
+    height: auto;
+    padding: 0.5rem;
+  }
+
+  /* Reduce rounded corners */
+  .rounded-3xl {
+    border-radius: 1.5rem;
+  }
+
+  .rounded-2xl {
+    border-radius: 1rem;
+  }
+
+  /* Adjust sidebar width */
+  .w-56 {
+    width: 14rem;
+  }
+}
+
+/* Tablet breakpoints */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Adjust grid columns */
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lg\:col-span-2 {
+    grid-column: span 2;
+  }
+
+  /* Reduce spacing */
+  .gap-6 {
+    gap: 1rem;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1920px) {
+  /* Limit content width on very large screens */
+  main {
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Increase tap target sizes */
+  button,
+  a,
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Remove hover effects on touch devices */
+  .hover\:scale-110:hover,
+  .hover\:scale-105:hover,
+  .hover\:scale-\[1\.02\]:hover {
+    transform: none;
+  }
+
+  /* Make scrollbars more visible on touch */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+  }
+}
+
+/* Landscape phone optimization */
+@media (max-width: 896px) and (orientation: landscape) {
+  /* Reduce header and sidebar heights */
+  header {
+    height: 3rem;
+  }
+
+  aside {
+    top: 3rem;
+  }
+
+  main {
+    margin-top: 3rem;
+    padding: 0.5rem;
+  }
+
+  /* Hide large decorative elements */
+  .w-96.h-96 {
+    display: none;
+  }
+}
+
+/* Dark mode responsive adjustments */
+@media (prefers-color-scheme: dark) {
+  .dark\:bg-gray-800\/90 {
+    background-color: rgba(31, 41, 55, 0.9);
+  }
+
+  .dark\:border-gray-700\/50 {
+    border-color: rgba(55, 65, 81, 0.5);
+  }
+
+  .dark\:text-white {
+    color: #ffffff;
+  }
+
+  .dark\:text-gray-300 {
+    color: #d1d5db;
+  }
+
+  .dark\:text-gray-400 {
+    color: #9ca3af;
+  }
+}
