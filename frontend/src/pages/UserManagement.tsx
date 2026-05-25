@@ -60,8 +60,9 @@ export default function UserManagement() {
       const data = await response.json();
       console.log('Fetched users:', data);
 
-      setUsers(data.data); 
-
+      setUsers(data.data);
+      console.log('User roles:', data.data.map((u: User) => u.role_name));
+      console.log('User statuses:', data.data.map((u: User) => u.status));
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);
@@ -93,7 +94,7 @@ export default function UserManagement() {
     switch (status) {
       case 'Active':
         return 'bg-green-100 text-green-800';
-      case 'Inactive':
+      case 'Disable':
         return 'bg-red-100 text-red-800';
       default:
         return 'bg-gray-100 text-gray-800';
@@ -247,12 +248,19 @@ const handleActivateUser = async (user: User) => {
     }
   }
 };
-// Hàm filter người dungf
+const normalizeStatus = (s: string) =>
+  s?.trim().toLowerCase();
+// Hàm filter người dùng
  const filteredUsers = users.filter((user) => {
     const matchesSearch =
       user.name.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesRole = roleFilter === "all" || user.role_name === roleFilter;
-    const matchesStatus = statusFilter === "all" || user.status === statusFilter;
+    const userStatusTrimmed = user.status ? user.status.trim() : "";
+    const matchesStatus =
+    statusFilter === "all" ||
+    normalizeStatus(user.status) === normalizeStatus(statusFilter);
+
+    console.log(`User: ${user.name}, Status: "${user.status}" (trimmed: "${userStatusTrimmed}"), Filter: "${statusFilter}", Match: ${matchesStatus}`);
 
     return matchesSearch && matchesRole && matchesStatus;
   });
@@ -302,8 +310,8 @@ const handleActivateUser = async (user: User) => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Status</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="disabled">Disabled</SelectItem>
+                <SelectItem value="Active">Active</SelectItem>
+                <SelectItem value="Disable">Disable</SelectItem>
               </SelectContent>
             </Select>
           </div>
