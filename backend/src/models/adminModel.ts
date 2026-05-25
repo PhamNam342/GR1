@@ -104,7 +104,7 @@ export const addTrip = async (
       `,
       [
         payload.tripName,
-        "Doing",
+        "Upcoming",
         1,
         payload.startDate,
         payload.endDate,
@@ -206,5 +206,32 @@ export const deleteTrip = async (tripId: number) => {
 
   return {
     message: "Trip deleted successfully",
+  };
+};
+
+export const updateTripStatus = async (tripId: number, status: string) => {
+  const validStatuses = ["Doing", "Done", "Cancel", "Upcoming"];
+  
+  if (!validStatuses.includes(status)) {
+    throw new Error("Invalid status");
+  }
+
+  const result = await db.query(
+    `
+      UPDATE trips
+      SET status = $1
+      WHERE id = $2
+      RETURNING *
+    `,
+    [status, tripId]
+  );
+
+  if (result.rowCount === 0) {
+    throw new Error("Trip not found");
+  }
+
+  return {
+    message: "Trip status updated successfully",
+    data: result.rows[0],
   };
 };

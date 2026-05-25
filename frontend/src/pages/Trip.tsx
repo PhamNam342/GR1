@@ -4,6 +4,7 @@ import { Button } from "../components/button";
 import { Input } from "../components/input";
 import { Badge } from "../components/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/select";
+import { StatusDropdown } from "../components/StatusDropdown";
 import { ImageWithFallback } from "../components/ImageWithFallback";
 import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
@@ -29,7 +30,7 @@ interface trip {
   buses: number;
   total_rounds: number;
   total_passengers: number;
-  status: "Doing " | "Done" | "Cancel";
+  status: "Doing" | "Done" | "Cancel" | "Upcoming";
 }
 
 export function TripManagement() {
@@ -37,6 +38,7 @@ export function TripManagement() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [trips, setTrips] = useState<trip[]>([]);
+  const [updatingStatusId, setUpdatingStatusId] = useState<number | null>(null);
   const auth = useContext(AuthContext);
   if (!auth) return null;
   const { user } = auth;
@@ -75,13 +77,15 @@ export function TripManagement() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "Doing":
-        return "bg-emerald-100 text-emerald-700";
+        return "bg-blue-100 text-blue-700 border border-blue-200";
       case "Done":
-        return "bg-indigo-100 text-indigo-700";
-      case "Cancelled":
-        return "bg-rose-100 text-rose-700";
+        return "bg-green-100 text-green-700 border border-green-200";
+      case "Cancel":
+        return "bg-red-100 text-red-700 border border-red-200";
+      case "Upcoming":
+        return "bg-yellow-100 text-yellow-700 border border-yellow-200";
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-gray-100 text-gray-700 border border-gray-200";
     }
   };
 
@@ -112,6 +116,38 @@ export function TripManagement() {
     toast.error("Delete failed!");
   }
 };
+
+  // Cập nhật trạng thái trip
+  const handleStatusChange = async (tripId: number, newStatus: string) => {
+    try {
+      setUpdatingStatusId(tripId);
+      const response = await fetch(apiUrl(`/api/admin/updateTripStatus/${tripId}`), {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${checktoken}`,
+        },
+        body: JSON.stringify({ status: newStatus }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Update failed");
+      }
+
+      setTrips((prev) =>
+        prev.map((trip) =>
+          trip.id === tripId ? { ...trip, status: newStatus as "Doing" | "Done" | "Cancel" | "Upcoming" } : trip
+        )
+      );
+
+      toast.success("Trip status updated successfully!");
+    } catch (error) {
+      console.error(error);
+      toast.error("Update failed!");
+    } finally {
+      setUpdatingStatusId(null);
+    }
+  };
   return (
     <div>
       {/* Hero Section with Background */}
@@ -151,7 +187,8 @@ export function TripManagement() {
                 <SelectItem value="all">All Status</SelectItem>
                 <SelectItem value="Doing">Doing</SelectItem>
                 <SelectItem value="Done">Done</SelectItem>
-                <SelectItem value="Cancelled">Cancelled</SelectItem>
+              <SelectItem value="Cancel">Cancel</SelectItem>
+              <SelectItem value="Upcoming">Upcoming</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -218,9 +255,17 @@ export function TripManagement() {
       </div>
 
       <div>
-        <Badge className={`${getStatusColor(trip.status)} text-xs`}>
-          {trip.status}
-        </Badge>
+        {user?.role_id === 1 ? (
+          <StatusDropdown 
+            value={trip.status} 
+            onChange={(value) => handleStatusChange(trip.id, value)} 
+            disabled={updatingStatusId === trip.id}
+          />
+        ) : (
+          <Badge className={`${getStatusColor(trip.status)} text-xs`}>
+            {trip.status}
+          </Badge>
+        )}
       </div>
 
       {/* FIX ACTION */}

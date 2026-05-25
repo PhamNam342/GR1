@@ -7,6 +7,7 @@ import { ActivateUser } from "../models/adminModel";
 import { getTripInfo } from "../models/adminModel";
 import { addTrip } from "../models/adminModel";
 import { deleteTrip } from "../models/adminModel";
+import { updateTripStatus } from "../models/adminModel";
 export const userManagementController = async(req:Request, res:Response)=>{
     try{
         const users : User[] = await fetchUsersFromDatabase();
@@ -147,4 +148,24 @@ export const deleteTripController = async (req:Request, res:Response ) =>{
         });
     }
 
+}
+
+export const updateTripStatusController = async (req:Request, res:Response ) =>{
+    try{
+        const tripId = Number(req.params.id);
+        const { status } = req.body;
+        
+        if (!status) {
+            return res.status(400).json({
+                message: "Status is required"
+            });
+        }
+
+        const result = await updateTripStatus(tripId, status);
+        res.json(result);
+    }catch(error: any){
+        res.status(500).json({
+            message: error.message,
+        });
+    }
 }
