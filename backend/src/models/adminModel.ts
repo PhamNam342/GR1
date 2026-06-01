@@ -132,7 +132,7 @@ export const addTrip = async (
           round.name,
           round.startTime,
           trip.id,
-          "Upcoming",
+          "Doing",
           round.endTime,
         ]
       );
